@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import WebSocketProvider from "@/components/websocket/WebSocketProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +28,11 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        {/* change this to you own url */}
+        <WebSocketProvider url="ws://10.10.13.96:8000/ws/notifications/"> 
         {children}
+
+        </WebSocketProvider>
       </body>
     </html>
   );
